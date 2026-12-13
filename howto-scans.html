@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redacting scans and phone photos on a Mac – FolioShade</title>
+  <meta name="description" content="A scan is a picture of text, so text tools do not work on it. How to cover and flatten scans and photos with Preview, and where that gets slow.">
+  <link rel="canonical" href="https://jingjc.github.io/folioshade-support/howto-scans.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Redacting scans and phone photos on a Mac">
+  <meta property="og:description" content="A scan is a picture of text, so text tools do not work on it. How to cover and flatten scans and photos with Preview, and where that gets slow.">
+  <meta property="og:url" content="https://jingjc.github.io/folioshade-support/howto-scans.html">
+  <meta property="og:image" content="https://jingjc.github.io/folioshade-support/images/mac-review.jpg">
+  <style>
+    :root { color-scheme: light dark; --page: #f7f7f8; --card: #ffffff; --line: #e2e3e6; --text: #202124; --muted: #60646c; --link: #0b63ce; --button: #1d1d1f; --button-text: #ffffff; }
+    @media (prefers-color-scheme: dark) { :root { --page: #161618; --card: #1f1f22; --line: #333338; --text: #ececee; --muted: #a2a4aa; --link: #6aa8ff; --button: #f2f2f3; --button-text: #161618; } }
+    body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--link); }
+    .site, main, footer { max-width: 780px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+    .site { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; padding-top: 20px; }
+    .site .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--text); font-weight: 600; text-decoration: none; }
+    .site .brand img { width: 34px; height: 34px; }
+    .site nav a { margin-left: 18px; color: var(--muted); font-size: 15px; text-decoration: none; }
+    .site nav a:first-child { margin-left: 0; }
+    main { padding-top: 20px; padding-bottom: 48px; }
+    article, .get, .more { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    article { padding: 34px 30px 30px; }
+    h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .byline { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+    .lead { font-size: 19px; line-height: 1.55; }
+    h2 { font-size: 22px; line-height: 1.3; margin: 38px 0 8px; }
+    h3 { font-size: 18px; margin: 24px 0 6px; }
+    p, ol, ul { margin: 10px 0; } li { margin: 6px 0; }
+    kbd { font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+    figure { margin: 26px 0; }
+    figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .phones figure { margin: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-top: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 500; }
+    th:first-child { width: 10.5em; }
+    thead th { border-top: 0; }
+    .get { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 16px; margin-top: 20px; padding: 18px 24px; }
+    .get img { width: 56px; height: 56px; }
+    .get p { flex: 1 1 250px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+    .get b { display: block; color: var(--text); font-size: 17px; }
+    .button { display: inline-block; background: var(--button); color: var(--button-text); border-radius: 999px; padding: 10px 20px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .more { margin-top: 20px; padding: 6px 24px; }
+    .more a { display: block; padding: 13px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .more a:first-child { border-top: 0; }
+    .more span { display: block; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 48px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 560px) { article { padding: 24px 18px; } h1 { font-size: 26px; } .phones { grid-template-columns: 1fr 1fr; } th:first-child { width: 6.5em; } }
+  </style>
+</head>
+<body>
+<div class="site">
+  <a class="brand" href="index.html"><img src="images/app-icon.png" alt="" width="34" height="34">FolioShade</a>
+  <nav><a href="howto-black-box.html">Guides</a><a href="press.html">Press kit</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div>
+<main>
+  <article>
+    <h1>Redacting scans and phone photos on a Mac</h1>
+    <p class="byline">By the developer of FolioShade · 2026-12-13</p>
+    <p class="lead">A PDF made by a word processor has text in it, and the tools for redacting text work on it. A scan or a photo of a page has none: it is a picture of text. That changes what works.</p>
+
+    <h2 id="what">What you are dealing with</h2>
+    <ul>
+      <li><b>A scanned PDF</b> is one picture per page, sometimes with an invisible layer of recognized text behind it so the file can be searched.</li>
+      <li><b>A phone photo</b> is a picture with extra baggage: where and when it was taken and on what device.</li>
+      <li><b>A stack of either</b> is the real problem. One page takes a minute. Thirty pages take an evening, and the page where you stop paying attention is the page with the account number on it.</li>
+    </ul>
+
+    <h2 id="by-hand">With what the Mac already has</h2>
+    <p>Preview’s <a href="https://support.apple.com/guide/preview/annotate-a-pdf-prvw11580/mac">redaction tool</a> removes selected text from a PDF. On a scan there is usually nothing to select, or only the invisible layer, which may not line up with the picture. So for scans and photos the route is to cover the detail and then turn the page into a plain picture:</p>
+    <ol>
+      <li><b>Work on a copy.</b> Duplicate the file first.</li>
+      <li><b>Cover with a filled shape.</b> In Preview’s Markup toolbar choose the rectangle, set the fill and the border to black, and draw it over each detail. Do not use the highlighter or a pen: both let what is underneath show through.</li>
+      <li><b>Flatten to a picture.</b> For a photo, save it, or export it as JPEG or PNG; the shape becomes part of the picture. For a scanned PDF, show the page and choose File › Export with PNG or JPEG as the format, once for each page. A picture holds only what you see in it. Printing to a new PDF is not enough: the box becomes part of the page, but the scan under it is still stored whole in the file, and so can the hidden text layer be.</li>
+      <li><b>Remove what the photo knows.</b> Open the file you are about to send in Preview and look at <a href="https://support.apple.com/guide/preview/see-where-a-photo-was-taken-prvw19865/mac">Tools › Show Location Info</a>. If the command is grey, the file carries no location. If it does and the photo is in your Photos library, turn off <a href="https://support.apple.com/guide/photos/pht5156cc968/mac">Include location information</a> in Photos › Settings › General and export it again.</li>
+      <li><b>Look at every page of the result</b>, not the file you were editing. Click each box: in a flattened picture there is nothing to select.</li>
+    </ol>
+    <p>This works. It is also all by hand: you find every name, number and signature yourself, on every page, and a scanned PDF comes out as a folder of pictures.</p>
+
+    <h2 id="slow">Where it gets slow</h2>
+    <ul>
+      <li><b>Nothing finds the details for you.</b> A scan cannot be searched unless it has been recognized, and searching does not find a signature or a note in the margin.</li>
+      <li><b>The same detail is everywhere.</b> Your name is on every page of a statement; a member number is in the header, the footer and a barcode.</li>
+      <li><b>Photos are crooked and shadowed.</b> Boxes drawn by hand over a tilted line either miss a corner or cover the line above.</li>
+    </ul>
+
+    <h2 id="folioshade">With FolioShade</h2>
+    <p>FolioShade is built for this case. Drop the scans, photos and PDFs in together, or a whole folder.</p>
+    <ol>
+      <li><b>Choose what to look for.</b> General covers names, addresses, phone numbers, ID and account numbers, dates of birth, barcodes and faces. The presets for records, bills and contracts add what those papers carry, such as signatures and handwriting.</li>
+      <li><b>Let it read.</b> Every page is read on the Mac. Details it is sure of are redacted at once. The rest are listed as suggestions.</li>
+      <li><b>Decide one at a time.</b> <kbd>Return</kbd> redacts the suggestion in front of you, <kbd>Delete</kbd> leaves it out, and the next one is selected. Handwriting and signatures are pointed out as “possible”, because no reader is sure of handwriting; you draw a box yourself over anything it missed.</li>
+      <li><b>Add your own details once.</b> Under My Info, type your name, a number, an address; every page is searched for them.</li>
+      <li><b>Export.</b> Each redacted page is rebuilt as a picture with the boxes burned in, and the PDF stays one PDF. A photo’s copy is a new picture without the location or camera details. The copy is then checked for text left under a box, and the report says so page by page.</li>
+    </ol>
+    <figure>
+      <a href="images/mac-review.jpg"><img src="images/mac-review.jpg" alt="FolioShade on a Mac with a synthetic lease open: suggested names, addresses, emails and phone numbers are outlined on the page and listed on the right with Redact and Exclude buttons." width="1440" height="900" loading="lazy"></a>
+      <figcaption>Suggestions on a synthetic document, decided one at a time.</figcaption>
+    </figure>
+    <p>The originals are never changed, nothing leaves the Mac, and the app has no network permission.</p>
+    <p>It will not find everything; nothing that reads pictures does. That is why the app keeps track of the pages you have confirmed and tells you, before you export, which ones you have not.</p>
+    <p>The first 20 exported pages are free. <a href="https://apps.apple.com/app/apple-store/id6827079736?pt=129681145&amp;ct=howto-scans&amp;mt=8">FolioShade is on the App Store</a> for Mac and iPhone.</p>
+  </article>
+  <div class="get">
+    <img src="images/app-icon.png" alt="" width="56" height="56">
+    <p><b>FolioShade for Mac and iPhone</b>Redact scans, photos and PDFs on your own device. The first 20 pages are free.</p>
+    <a class="button" href="https://apps.apple.com/app/apple-store/id6827079736?pt=129681145&amp;ct=howto-scans&amp;mt=8">View on the App Store</a>
+  </div>
+  <nav class="more">
+    <a href="press.html">FolioShade press kit<span>Facts, screenshots, the app icon and who to write to</span></a>
+    <a href="howto-black-box.html">A black box on a PDF does not always hide what is under it<span>Why a drawn box can leave the content in the file, and five checks before you send it</span></a>
+    <a href="howto-sharing.html">Before you hand over a bill, an insurance letter or a tax form<span>What to cover, what to leave readable, and what people forget</span></a>
+  </nav>
+</main>
+<footer>
+  <p>FolioShade is made by an independent developer. Screenshots on this site show synthetic documents only. <a href="mailto:folioshadesupport.skype383@passinbox.com">folioshadesupport.skype383@passinbox.com</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A black box on a PDF does not always hide what is under it – FolioShade</title>
+  <meta name="description" content="Why a rectangle drawn over text or a scan can leave the content in the file, five checks to run on a Mac before you send it, and what a real redaction does.">
+  <link rel="canonical" href="https://jingjc.github.io/folioshade-support/howto-black-box.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A black box on a PDF does not always hide what is under it">
+  <meta property="og:description" content="Why a rectangle drawn over text or a scan can leave the content in the file, five checks to run on a Mac before you send it, and what a real redaction does.">
+  <meta property="og:url" content="https://jingjc.github.io/folioshade-support/howto-black-box.html">
+  <meta property="og:image" content="https://jingjc.github.io/folioshade-support/images/mac-review.jpg">
+  <style>
+    :root { color-scheme: light dark; --page: #f7f7f8; --card: #ffffff; --line: #e2e3e6; --text: #202124; --muted: #60646c; --link: #0b63ce; --button: #1d1d1f; --button-text: #ffffff; }
+    @media (prefers-color-scheme: dark) { :root { --page: #161618; --card: #1f1f22; --line: #333338; --text: #ececee; --muted: #a2a4aa; --link: #6aa8ff; --button: #f2f2f3; --button-text: #161618; } }
+    body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--link); }
+    .site, main, footer { max-width: 780px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+    .site { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; padding-top: 20px; }
+    .site .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--text); font-weight: 600; text-decoration: none; }
+    .site .brand img { width: 34px; height: 34px; }
+    .site nav a { margin-left: 18px; color: var(--muted); font-size: 15px; text-decoration: none; }
+    .site nav a:first-child { margin-left: 0; }
+    main { padding-top: 20px; padding-bottom: 48px; }
+    article, .get, .more { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    article { padding: 34px 30px 30px; }
+    h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .byline { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+    .lead { font-size: 19px; line-height: 1.55; }
+    h2 { font-size: 22px; line-height: 1.3; margin: 38px 0 8px; }
+    h3 { font-size: 18px; margin: 24px 0 6px; }
+    p, ol, ul { margin: 10px 0; } li { margin: 6px 0; }
+    kbd { font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+    figure { margin: 26px 0; }
+    figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .phones figure { margin: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-top: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 500; }
+    th:first-child { width: 10.5em; }
+    thead th { border-top: 0; }
+    .get { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 16px; margin-top: 20px; padding: 18px 24px; }
+    .get img { width: 56px; height: 56px; }
+    .get p { flex: 1 1 250px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+    .get b { display: block; color: var(--text); font-size: 17px; }
+    .button { display: inline-block; background: var(--button); color: var(--button-text); border-radius: 999px; padding: 10px 20px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .more { margin-top: 20px; padding: 6px 24px; }
+    .more a { display: block; padding: 13px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .more a:first-child { border-top: 0; }
+    .more span { display: block; color: var(--muted); font-size: 14px; }
+    footer { padding-bottom: 48px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 560px) { article { padding: 24px 18px; } h1 { font-size: 26px; } .phones { grid-template-columns: 1fr 1fr; } th:first-child { width: 6.5em; } }
+  </style>
+</head>
+<body>
+<div class="site">
+  <a class="brand" href="index.html"><img src="images/app-icon.png" alt="" width="34" height="34">FolioShade</a>
+  <nav><a href="howto-black-box.html">Guides</a><a href="press.html">Press kit</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div>
+<main>
+  <article>
+    <h1>A black box on a PDF does not always hide what is under it</h1>
+    <p class="byline">By the developer of FolioShade · 2026-12-13</p>
+    <p class="lead">You draw a black rectangle over your account number, save the PDF and send it. It looks covered. Whether it is covered depends on what that rectangle is inside the file, and most of the time you cannot tell by looking.</p>
+
+    <h2 id="why">Why the box and the text are two different things</h2>
+    <p>A PDF page is not a picture. It is a list of things to draw, in order: this line of text here, that image there, then a black rectangle on top. A viewer draws them one after another, so the rectangle ends up in front. The text behind it is still in the list.</p>
+    <p>That is why these all happen with files that look fine on screen:</p>
+    <ul>
+      <li><b>The text can be selected or searched.</b> Drag across the box, or press <kbd>⌘A</kbd> and copy the whole page, then paste somewhere else. The number comes along.</li>
+      <li><b>The box can be moved.</b> If the rectangle was added as a comment or a shape, anyone can click it and delete it.</li>
+      <li><b>A scan keeps the whole picture.</b> A scanned page is one image. A rectangle drawn over the image leaves the image untouched in the file, and it can be pulled out complete.</li>
+      <li><b>A scan can carry text you never saw.</b> Scanners and apps often add an invisible layer of recognized text so the scan is searchable. A box drawn on the picture does nothing to that layer.</li>
+      <li><b>The file says more than the page.</b> Author, title, the app that made it and sometimes earlier versions of the content sit in the file, not on the page.</li>
+    </ul>
+    <p>Photos have their own version of this. A marker or highlighter stroke that is not fully opaque only darkens what is under it. Turn up the brightness and the writing can come back.</p>
+
+    <h2 id="check">How to check a file before you send it</h2>
+    <p>You need nothing but the Mac you already have. Do this on the copy you are about to send, not on the original.</p>
+    <ol>
+      <li><b>Select everything.</b> Open the file in Preview, press <kbd>⌘A</kbd>, then <kbd>⌘C</kbd>. Paste into a new TextEdit document. Read what arrived. Nothing you covered should be there.</li>
+      <li><b>Search for it.</b> Press <kbd>⌘F</kbd> and type a few characters of what you covered: the last four digits, a surname. No results is what you want.</li>
+      <li><b>Click the box.</b> If it gets handles, or you can drag or delete it, it is lying on top of the page and not part of it.</li>
+      <li><b>Look at the file’s own details.</b> In Preview choose Tools › Show Inspector and read the first tab. A name there travels with the file.</li>
+      <li><b>For a photo,</b> open it in Photos, click Edit, and under Light raise Exposure, Shadows and Brightness as far as they go. If shapes appear inside the dark area, the cover is not opaque.</li>
+    </ol>
+    <p>If a check fails, the box was only drawn over the content.</p>
+    <p>Passing all five does not clear a scan. Once a box has been merged into the page, for instance by printing the document to a new PDF, it can no longer be clicked, yet the picture beneath it is still stored whole in the file. For a scanned page the safe form is a picture of the page with the box in it, not a PDF with a box on it. <a href="howto-scans.html">The article on scans and photos</a> shows how to get there.</p>
+
+    <h2 id="real">What a real redaction does</h2>
+    <p>It removes the content and then draws the box. The words are taken out of the page’s text. Where there is a picture, the pixels under the box are replaced, so there is nothing left behind it. Hidden text layers and the file’s details are dropped or rewritten.</p>
+    <p>Tools that do this say so. Preview has <a href="https://support.apple.com/guide/preview/annotate-a-pdf-prvw11580/mac">a redaction tool in its markup toolbar</a> that removes the selected text for good once the document is closed; it works on text you can select, so a scanned page needs something else. Whatever you use, run the checks above on the result. They take a minute.</p>
+
+    <h2 id="folioshade">Where FolioShade fits</h2>
+    <p>FolioShade is the app I make for this job, on Mac and iPhone. It reads each page on your device, suggests what to redact, and you decide item by item. When you export, redactions are burned into the page, pages that hold pictures are rebuilt from what is shown, and the copy leaves without the original’s metadata. Then the app opens its own copy again and reports what it found: every box checked, any text still readable under one, any text a reader could not see.</p>
+    <figure>
+      <a href="images/mac-export.jpg"><img src="images/mac-export.jpg" alt="FolioShade’s report after exporting a synthetic lease: redactions verified 19 of 19, three pages checked for visible text and for PDF text, document details checked." width="1440" height="900" loading="lazy"></a>
+      <figcaption>The report after an export, here on a synthetic document.</figcaption>
+    </figure>
+    <p>It suggests; you review. No tool finds everything, which is why the checks above are worth knowing whichever one you use.</p>
+    <p>The first 20 pages are free, with every feature. <a href="https://apps.apple.com/app/apple-store/id6827079736?pt=129681145&amp;ct=howto-black-box&amp;mt=8">FolioShade on the App Store</a>.</p>
+  </article>
+  <div class="get">
+    <img src="images/app-icon.png" alt="" width="56" height="56">
+    <p><b>FolioShade for Mac and iPhone</b>Redact scans, photos and PDFs on your own device. The first 20 pages are free.</p>
+    <a class="button" href="https://apps.apple.com/app/apple-store/id6827079736?pt=129681145&amp;ct=howto-black-box&amp;mt=8">View on the App Store</a>
+  </div>
+  <nav class="more">
+    <a href="press.html">FolioShade press kit<span>Facts, screenshots, the app icon and who to write to</span></a>
+    <a href="howto-scans.html">Redacting scans and phone photos on a Mac<span>Cover and flatten with what the Mac already has, and where that gets slow</span></a>
+    <a href="howto-sharing.html">Before you hand over a bill, an insurance letter or a tax form<span>What to cover, what to leave readable, and what people forget</span></a>
+  </nav>
+</main>
+<footer>
+  <p>FolioShade is made by an independent developer. Screenshots on this site show synthetic documents only. <a href="mailto:folioshadesupport.skype383@passinbox.com">folioshadesupport.skype383@passinbox.com</a></p>
+</footer>
+</body>
+</html>
